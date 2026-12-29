@@ -1,7 +1,7 @@
 /**
  * ALMAAZI — Dedicated Collection Page Logic
- * Editorial High-Jewelry Layout (Tiffany / Cartier inspired)
  * Reads ?category=<category_id> (rings, bracelets, earrings, necklaces)
+ * Renders ONLY the pieces belonging to that category with Tiffany-style 3-column layout, clean background, and hover crossfade.
  */
 
 let currentSort = "featured";
@@ -24,17 +24,18 @@ function renderCategoryPage(catId) {
   }
 
   // Update Page Title
-  document.title = `ALMAAZI — ${category.label}`;
+  document.title = `ALMAAZI — ${category.label} Collection`;
 
-  // Highlight active top-nav link if present
+  // Highlight active nav link
   document.querySelectorAll(".cat-nav-link").forEach(link => {
-    const isActive = link.getAttribute("data-cat") === category.id;
-    link.classList.toggle("text-obsidian", isActive);
-    link.classList.toggle("font-medium", isActive);
-    const underline = link.querySelector("span");
-    if (underline) {
-      underline.classList.toggle("scale-x-100", isActive);
-      underline.classList.toggle("scale-x-0", !isActive);
+    if (link.getAttribute("data-cat") === category.id) {
+      link.classList.add("text-obsidian", "font-medium");
+      link.querySelector("span")?.classList.remove("scale-x-0");
+      link.querySelector("span")?.classList.add("scale-x-100");
+    } else {
+      link.classList.remove("text-obsidian", "font-medium");
+      link.querySelector("span")?.classList.remove("scale-x-100");
+      link.querySelector("span")?.classList.add("scale-x-0");
     }
   });
 
@@ -42,103 +43,105 @@ function renderCategoryPage(catId) {
   if (!root) return;
 
   root.innerHTML = `
-    <!-- Minimalist Breadcrumb -->
-    <div class="pt-4 pb-8 sm:pt-6 sm:pb-12">
-      <nav class="flex items-center justify-center sm:justify-start gap-2.5 text-[10px] uppercase tracking-[0.22em] text-obsidian/45">
-        <a href="index.html" class="hover:text-obsidian transition-colors">Home</a>
-        <span class="text-obsidian/25">/</span>
-        <span class="text-obsidian">${category.label}</span>
+    <!-- Breadcrumb & Collection Switcher Tabs -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+      <nav class="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-obsidian/45">
+        <a href="index.html" class="hover:text-obsidian transition-colors">Maison</a>
+        <span class="opacity-30">/</span>
+        <span class="text-obsidian font-medium">${category.label}</span>
       </nav>
-    </div>
 
-    <!-- Editorial Collection Header (No Boxy AI Banner) -->
-    <header class="max-w-2xl mx-auto text-center px-4 pb-12 sm:pb-16">
-      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-obsidian leading-[1.1]">
-        ${category.label}
-      </h1>
-      <p class="mt-4 sm:mt-5 text-[13px] sm:text-[14px] text-obsidian/65 leading-[1.75] font-light max-w-lg mx-auto">
-        ${category.blurb}
-      </p>
-    </header>
-
-    <!-- Underlined Category Switcher (Replaces Techy Pills) -->
-    <nav class="flex items-center justify-center gap-6 sm:gap-10 border-b border-obsidian/10 mb-8 sm:mb-10 overflow-x-auto no-scrollbar">
-      ${CATEGORIES.map(c => {
-        const isActive = c.id === category.id;
-        return `
+      <!-- Category Switcher Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        ${CATEGORIES.map(c => `
           <a 
             href="collection.html?category=${c.id}" 
-            class="relative pb-3.5 text-[11px] uppercase tracking-[0.2em] whitespace-nowrap transition-colors ${
-              isActive 
-                ? "text-obsidian font-medium" 
-                : "text-obsidian/45 hover:text-obsidian"
-            }"
+            class="px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.16em] transition-all whitespace-nowrap ${c.id === category.id ? 'bg-obsidian text-alabaster shadow-sm' : 'glass text-obsidian/70 hover:text-obsidian hover:bg-white'}"
           >
             ${c.label}
-            ${isActive ? `<span class="absolute bottom-0 left-0 right-0 h-[1px] bg-obsidian"></span>` : ""}
           </a>
-        `;
-      }).join("")}
-    </nav>
+        `).join("")}
+      </div>
+    </div>
 
-    <!-- Quiet Toolbar: Item Count & Borderless Sort -->
-    <div class="flex items-center justify-between mb-10 sm:mb-14 text-[11px] uppercase tracking-[0.18em] text-obsidian/55">
-      <span>
-        ${items.length} ${items.length === 1 ? "Creation" : "Creations"}
+    <!-- Category Hero Banner -->
+    <div class="relative squircle overflow-hidden mb-12 sm:mb-16 shadow-sm">
+      <div class="min-h-[220px] sm:min-h-0 aspect-[4/3] sm:aspect-[16/6] w-full">
+        <img src="${category.banner}" alt="${category.label}" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-alabaster/90 via-alabaster/40 to-transparent sm:from-alabaster/70 sm:via-alabaster/10"></div>
+      <div class="absolute inset-0 flex items-center">
+        <div class="px-5 py-6 sm:px-12 lg:px-16 max-w-xl">
+          <span class="block text-[10px] sm:text-[12px] uppercase tracking-[0.25em] text-obsidian/50 mb-1.5 sm:mb-3 font-mono">
+            Dedicated Collection
+          </span>
+          <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl leading-[1.05] text-obsidian">
+            ${category.label}
+          </h1>
+          <p class="mt-2.5 sm:mt-4 max-w-xs sm:max-w-sm text-[13px] sm:text-[15px] text-obsidian/70 leading-relaxed font-light">
+            ${category.blurb}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collection Toolbar: Count & Sort -->
+    <div class="flex items-center justify-between pb-6 mb-10 border-b border-obsidian/10">
+      <span class="text-[11px] uppercase tracking-[0.2em] text-obsidian/50 font-mono">
+        ${items.length} Products
       </span>
 
       <div class="flex items-center gap-2">
-        <label for="collection-sort" class="hidden sm:inline text-obsidian/40">Sort By</label>
+        <span class="text-[11px] uppercase tracking-[0.18em] text-obsidian/45 hidden sm:inline">Sort by:</span>
         <select 
-          id="collection-sort"
           onchange="setSort(this.value)" 
-          class="bg-transparent text-obsidian text-[11px] uppercase tracking-[0.16em] py-1 pr-2 border-b border-obsidian/20 focus:border-obsidian outline-none cursor-pointer transition-colors"
+          class="glass squircle-sm px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-obsidian bg-transparent border border-obsidian/10 outline-none cursor-pointer"
         >
           <option value="featured" ${currentSort === 'featured' ? 'selected' : ''}>Featured</option>
-          <option value="price-low" ${currentSort === 'price-low' ? 'selected' : ''}>Price, Low to High</option>
-          <option value="price-high" ${currentSort === 'price-high' ? 'selected' : ''}>Price, High to Low</option>
+          <option value="price-low" ${currentSort === 'price-low' ? 'selected' : ''}>Price: Low to High</option>
+          <option value="price-high" ${currentSort === 'price-high' ? 'selected' : ''}>Price: High to Low</option>
         </select>
       </div>
     </div>
 
-    <!-- Luxury 3-Column Gallery Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14 sm:gap-x-8 sm:gap-y-20 lg:gap-x-10 lg:gap-y-24 pb-20">
+    <!-- Tiffany-Style 3-Column Product Grid with Invisible Background & Hover Crossfade -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
       ${items.map(p => {
         const primaryImg = p.images && p.images[0] ? p.images[0] : p.image;
         const secondaryImg = p.images && p.images[1] ? p.images[1] : primaryImg;
 
         return `
-          <a href="product.html?id=${p.id}" class="group flex flex-col cursor-pointer">
+          <a href="product.html?id=${p.id}" class="group flex flex-col text-center cursor-pointer">
             
-            <!-- Sharp Studio Frame with Subtle Hover Crossfade -->
-            <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#F7F6F3] mb-5">
-              <!-- Primary Image: Studio piece -->
+            <!-- Image Container with Invisible White Background & Hover Crossfade -->
+            <div class="relative aspect-square overflow-hidden bg-transparent mb-5">
+              <!-- Primary Image: Actual jewelry piece -->
               <img 
                 src="${primaryImg}" 
                 alt="${p.name}" 
-                class="absolute inset-0 h-full w-full object-cover object-center transition-all duration-700 ease-out group-hover:opacity-0 group-hover:scale-[1.02]"
+                class="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out group-hover:opacity-0"
                 draggable="false"
               />
-              <!-- Secondary Image: On-model view -->
+              <!-- Secondary Image: Model wearing the piece (Fades in on hover) -->
               <img 
                 src="${secondaryImg}" 
-                alt="${p.name} worn view" 
-                class="absolute inset-0 h-full w-full object-cover object-center opacity-0 scale-[1.02] transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
+                alt="${p.name} - Model View" 
+                class="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
                 draggable="false"
               />
             </div>
 
-            <!-- Centered Tiffany-Style Typography -->
-            <div class="flex flex-col items-center text-center gap-1.5 px-2">
-              <h2 class="font-heading text-[19px] sm:text-[21px] text-obsidian font-normal tracking-[0.01em] group-hover:opacity-70 transition-opacity">
+            <!-- Centered Product Information (Tiffany Style) -->
+            <div class="flex flex-col items-center gap-1.5 px-2">
+              <h3 class="font-heading text-xl sm:text-2xl text-obsidian font-normal tracking-wide">
                 ${p.name}
-              </h2>
-              <p class="text-[12px] text-obsidian/55 font-light tracking-[0.03em] line-clamp-1">
+              </h3>
+              <p class="text-[12px] text-obsidian/60 font-light tracking-wide max-w-xs">
                 ${p.material}
               </p>
-              <span class="mt-1.5 text-[13px] text-obsidian font-light tracking-[0.04em]">
+              <div class="mt-2 text-[14px] sm:text-[15px] text-obsidian font-body font-medium">
                 ${p.price}
-              </span>
+              </div>
             </div>
 
           </a>
