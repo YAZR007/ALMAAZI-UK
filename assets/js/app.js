@@ -1,4 +1,4 @@
-﻿const MEDIA_BASE = "https://media.base44.com/images/public/6ac65dc15369b691db036cd0";
+const MEDIA_BASE = "https://media.base44.com/images/public/6ac65dc15369b691db036cd0";
 
 const CATEGORIES = [
   { id: "rings",     label: "Rings",     blurb: "Solitaires, bands & halos — cut to catch the light.", banner: "assets/images/Delicate Diamond Ring Beauty Portrait.png" },
@@ -13,13 +13,13 @@ const PRODUCTS = [
     id: "r1",
     category: "rings",
     name: "Thuraya",
-    material: "18k Gold/ 925 silver • 0.8ct VVS1 Moissanite",
+    material: "18k Gold / 925 Silver • 0.8ct VVS1 Moissanite",
     price: "£65",
     numericPrice: 65,
     image: "assets/images/thurayagold.jpg",
     images: [
-      "assets/images/thurayagold.jpg", // Index 0: Actual ring (Shown by default)
-      "assets/images/Delicate%20Diamond%20Ring%20Beauty%20Portrait.png" // Index 1: Model wearing it (Shown on hover)
+      "assets/images/thurayagold.jpg",
+      "assets/images/Delicate%20Diamond%20Ring%20Beauty%20Portrait.png"
     ],
     description: "Crafted in 18k gold plating, 925 silver and VVS1 moissanite this delicate band features a shimmering array of D-color, VVS1 moissanite stones arranged like a constellation. Lightweight yet radiant, it’s designed to bring effortless everyday luxury to your collection—whether worn solo or stacked."
   },
@@ -27,13 +27,13 @@ const PRODUCTS = [
     id: "r2",
     category: "rings",
     name: "Zumurrud",
-    material: "18k Gold/ 925 silver • 2ct VVS1 Moissanite",
+    material: "18k Gold / 925 Silver • 2ct VVS1 Moissanite",
     price: "£150",
     numericPrice: 150,
     image: "assets/images/zumurudring.jpg",
     images: [
-      "assets/images/zumurudring.jpg", // Index 0: Actual ring (Shown by default)
-      "assets/images/trilogymodel.jpg" // Index 1: Model wearing it (Shown on hover)
+      "assets/images/zumurudring.jpg",
+      "assets/images/trilogymodel.jpg"
     ],
     description: "An Emerald-Cut Moissanite Accent Ring featuring a striking 2-carat emerald-cut center stone framed by tapered baguette and round brilliant accents. Crafted in rich 18k gold-plated 925 sterling silver, this design delivers timeless geometric symmetry and high-wattage brilliance."
   },
@@ -41,13 +41,13 @@ const PRODUCTS = [
     id: "r3",
     category: "rings",
     name: "Toi-Et-Moi",
-    material: "18k Gold/ 925 silver • 1.5ctw VVS1 Moissanite",
+    material: "18k Gold / 925 Silver • 1.5ctw VVS1 Moissanite",
     price: "£120",
     numericPrice: 120,
     image: "assets/images/toietmoigold.jpg",
     images: [
-      "assets/images/toietmoigold.jpg", // Index 0: Actual ring (Shown by default)
-      "assets/images/toietmoimodel.jpg" // Index 1: Model wearing it (Shown on hover)
+      "assets/images/toietmoigold.jpg",
+      "assets/images/toietmoimodel.jpg"
     ],
     description: "Classic romance meets modern design. Featuring two high-brilliance pear-cut gems angled together in a timeless 'You and Me' setting, this ring symbolizes two souls united as one. Sleek, graceful, and dazzling, it offers a dramatic sparkle that instantly draws the eye."
   },
@@ -55,7 +55,7 @@ const PRODUCTS = [
     id: "r4",
     category: "rings",
     name: "Sanaa",
-    material: "18k Gold/ 925 silver • 3x5mm VVS1 Moissanites",
+    material: "18k Gold / 925 Silver • 3x5mm VVS1 Moissanites",
     price: "£135",
     numericPrice: 135,
     image: "assets/images/sanaa.jpg",
@@ -68,28 +68,28 @@ const PRODUCTS = [
   {
     id: "r5",
     category: "rings",
-    name: "ayn",
-    material: "18k Gold/ 925 silver • 1ct VVS1 Moissanites",
+    name: "Ayn",
+    material: "18k Gold / 925 Silver • 1ct VVS1 Moissanites",
     price: "£85",
     numericPrice: 85,
     image: "assets/images/aynring.jpg",
     images: [
-      "assets/images/aynring.jpg", // Index 0: Actual ring (Shown by default)
-      "assets/images/Elegant%20Baguette%20Ring%20Portrait.png" // Index 1: Model wearing it (Shown on hover)
+      "assets/images/aynring.jpg",
+      "assets/images/Elegant%20Baguette%20Ring%20Portrait.png"
     ],
-    description: "a captivating blend of modern geometry and timeless brilliance. Centered around a sleek 1.0ct emerald-cut moissanite, this ring is flanked by two custom-cut side stones, all encased in a seamless full-bezel setting."
+    description: "A captivating blend of modern geometry and timeless brilliance. Centered around a sleek 1.0ct emerald-cut moissanite, this ring is flanked by two custom-cut side stones, all encased in a seamless full-bezel setting."
   },
-   {
+  {
     id: "r6",
     category: "rings",
-    name: "noor",
-    material: "925 silver • 1ct VVS1 Moissanite",
+    name: "Noor",
+    material: "925 Silver • 1ct VVS1 Moissanite",
     price: "£90",
     numericPrice: 90,
     image: "assets/images/noorsilver.jpg",
     images: [
-      "assets/images/noorsilver.jpg", // Index 0: Actual ring (Shown by default)
-      "assets/images/noorsilvermodel.jpg" // Index 1: Model wearing it (Shown on hover)
+      "assets/images/noorsilver.jpg",
+      "assets/images/noorsilvermodel.jpg"
     ],
     description: "An exquisite and delicate band featuring a brilliant, six-prong set center diamond accented by a graceful, winding vine-like pattern adorned with shimmering side stones."
   },
@@ -99,17 +99,17 @@ const PRODUCTS = [
     id: "b1",
     category: "bracelets",
     name: "Najma",
-    material: "18k Gold/ 925 silver • 3mm VVS1 Moissanites",
+    material: "18k Gold / 925 Silver • 3mm VVS1 Moissanites",
     price: "£245",
     numericPrice: 245,
     image: "assets/images/Nijma.jpg",
     images: [
-      "assets/images/Nijma.jpg", // Index 0: Actual bracelet (Shown by default)
-      "assets/images/nijmamodel.jpg" // Index 1: Model wearing it (Shown on hover)
+      "assets/images/Nijma.jpg",
+      "assets/images/nijmamodel.jpg"
     ],
     description: "Handcrafted from solid 925 Sterling Silver, this piece features a continuous row of sparkling 3mm Moissanites highlighted by unique gold-plated 'X' cross motifs. The dynamic two-tone design brings extra warmth and shine, while a secure box clasp keeps it comfortably in place."
   },
-  
+
   // Earrings
   {
     id: "e1",
@@ -199,6 +199,9 @@ const PRODUCTS = [
   }
 ];
 
+// Helpers
+const getCurrency = (priceStr = "") => (priceStr.trim().startsWith("£") ? "£" : "$");
+
 // Cart State
 let cart = JSON.parse(localStorage.getItem("almaazi_cart") || "[]");
 
@@ -252,15 +255,15 @@ function openCartDrawer() {
   const drawer = document.getElementById("cart-drawer");
   if (!drawer) return;
   drawer.classList.remove("pointer-events-none");
-  drawer.querySelector(".drawer-backdrop").classList.remove("opacity-0");
-  drawer.querySelector(".drawer-panel").classList.remove("translate-x-full");
+  drawer.querySelector(".drawer-backdrop")?.classList.remove("opacity-0");
+  drawer.querySelector(".drawer-panel")?.classList.remove("translate-x-full");
 }
 
 function closeCartDrawer() {
   const drawer = document.getElementById("cart-drawer");
   if (!drawer) return;
-  drawer.querySelector(".drawer-backdrop").classList.add("opacity-0");
-  drawer.querySelector(".drawer-panel").classList.add("translate-x-full");
+  drawer.querySelector(".drawer-backdrop")?.classList.add("opacity-0");
+  drawer.querySelector(".drawer-panel")?.classList.add("translate-x-full");
   setTimeout(() => drawer.classList.add("pointer-events-none"), 350);
 }
 
@@ -273,13 +276,13 @@ function renderCartDrawer() {
   if (cart.length === 0) {
     list.innerHTML = `
       <div class="py-20 text-center text-obsidian/50">
-        <svg class="h-8 w-8 mx-auto mb-4 text-obsidian/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <svg class="h-8 w-8 mx-auto mb-4 text-obsidian/30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
           <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
           <path d="M3 6h18" />
           <path d="M16 10a4 4 0 0 1-8 0" />
         </svg>
         <p class="font-heading text-xl text-obsidian mb-2">Your bag is empty.</p>
-        <p class="text-xs text-obsidian/40">Explore our handcrafted creations.</p>
+        <p class="text-xs text-obsidian/40 tracking-wide">Explore our handcrafted creations.</p>
       </div>
     `;
     if (subtotalEl) subtotalEl.textContent = "£0";
@@ -294,9 +297,9 @@ function renderCartDrawer() {
     const itemTotal = unitPrice * item.qty;
     total += itemTotal;
     return `
-      <div class="glass squircle-sm p-4 flex gap-4 items-center">
-        <div class="squircle-sm overflow-hidden bg-obsidian/5 w-16 h-16 shrink-0">
-          <img src="${item.image}" alt="${item.name}" class="h-full w-full object-cover">
+      <div class="border-b border-obsidian/10 py-5 flex gap-4 items-center">
+        <div class="overflow-hidden bg-[#F7F6F4] w-20 h-20 shrink-0">
+          <img src="${item.image}" alt="${item.name}" class="h-full w-full object-contain p-2">
         </div>
         <div class="flex-1 min-w-0">
           <h4 class="font-heading text-base text-obsidian truncate">${item.name}</h4>
@@ -306,12 +309,12 @@ function renderCartDrawer() {
             <div class="flex items-center gap-2 border border-obsidian/10 rounded-full px-2 py-0.5">
               <button onclick="updateCartQty('${item.id}', -1)" class="text-xs text-obsidian/60 hover:text-obsidian px-1">-</button>
               <span class="text-xs font-mono text-obsidian">${item.qty}</span>
-              <button onclick="updateCartQty('${item.id}', 1)" class="text-xs text-obsidian/60 hover:text-obsidian px-1">+</button>
+              <button onclick="updateCartQty('${item.id}', 1)" class="text-xs text-obsidian/60 hover:text-obsidian">+</button>
             </div>
           </div>
         </div>
-        <button onclick="removeFromCart('${item.id}')" class="text-obsidian/30 hover:text-obsidian p-1">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <button onclick="removeFromCart('${item.id}')" class="text-obsidian/30 hover:text-obsidian p-1 transition-colors" aria-label="Remove item">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
     `;
@@ -321,13 +324,13 @@ function renderCartDrawer() {
   if (checkoutBtn) checkoutBtn.disabled = false;
 }
 
-// Navigate to the dedicated product detail page
+// Navigation
 function openProductDetail(productId) {
   window.location.href = `product.html?id=${productId}`;
 }
 
 function closeProductDetail() {
-  // no-op (kept for compatibility; modal no longer used)
+  // no-op (kept for compatibility)
 }
 
 // Tiffany & Co. Editorial Maison Banners are rendered directly in renderCollections()
@@ -424,35 +427,31 @@ function toggleMobileMenu(open) {
 let preloaderTimer = null;
 
 function dismissPreloader() {
-  const preloader = document.getElementById('diamond-preloader');
+  const preloader = document.getElementById("diamond-preloader");
   if (!preloader) return;
   if (preloaderTimer) {
     clearTimeout(preloaderTimer);
     preloaderTimer = null;
   }
-  preloader.classList.add('fade-out');
+  preloader.classList.add("fade-out");
   setTimeout(() => {
-    preloader.style.display = 'none';
+    preloader.style.display = "none";
   }, 600);
 }
 
 function replayPreloader() {
-  const preloader = document.getElementById('diamond-preloader');
+  const preloader = document.getElementById("diamond-preloader");
   if (!preloader) return;
-  if (preloaderTimer) {
-    clearTimeout(preloaderTimer);
-  }
-  preloader.style.display = 'flex';
-  preloader.classList.remove('fade-out');
+  if (preloaderTimer) clearTimeout(preloaderTimer);
+  preloader.style.display = "flex";
+  preloader.classList.remove("fade-out");
 
-  // Re-trigger SVG letter animations cleanly from 0s
-  const svg = preloader.querySelector('.almaazi-write-svg');
+  const svg = preloader.querySelector(".almaazi-write-svg");
   if (svg) {
     const clone = svg.cloneNode(true);
     svg.parentNode.replaceChild(clone, svg);
   }
 
-  // Automatically dismiss after written & unwritten cycle finishes (~3.3s)
   preloaderTimer = setTimeout(dismissPreloader, 3300);
 }
 
