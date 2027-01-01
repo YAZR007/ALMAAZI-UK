@@ -305,9 +305,9 @@ function selectMetal(metalName) {
   document.querySelectorAll(".metal-swatch-btn").forEach(btn => {
     const isSelected = btn.getAttribute("data-metal") === metalName;
     if (isSelected) {
-      btn.classList.add("ring-2", "ring-obsidian", "scale-110");
+      btn.classList.add("ring-1", "ring-obsidian", "ring-offset-2");
     } else {
-      btn.classList.remove("ring-2", "ring-obsidian", "scale-110");
+      btn.classList.remove("ring-1", "ring-obsidian", "ring-offset-2");
     }
   });
 
@@ -336,11 +336,11 @@ function selectMetal(metalName) {
       activeImgIndex = 0;
       document.querySelectorAll(".thumb-item").forEach((thumb, i) => {
         if (i === 0) {
-          thumb.classList.add("ring-2", "ring-obsidian", "opacity-100");
-          thumb.classList.remove("opacity-50");
+          thumb.classList.add("border-obsidian", "opacity-100");
+          thumb.classList.remove("border-transparent", "opacity-45");
         } else {
-          thumb.classList.remove("ring-2", "ring-obsidian", "opacity-100");
-          thumb.classList.add("opacity-50");
+          thumb.classList.remove("border-obsidian", "opacity-100");
+          thumb.classList.add("border-transparent", "opacity-45");
         }
       });
     }
@@ -400,11 +400,11 @@ function switchGalleryImage(index, imgSrc) {
 
   document.querySelectorAll(".thumb-item").forEach((thumb, i) => {
     if (i === index) {
-      thumb.classList.add("ring-2", "ring-obsidian", "opacity-100");
-      thumb.classList.remove("opacity-50");
+      thumb.classList.add("border-obsidian", "opacity-100");
+      thumb.classList.remove("border-transparent", "opacity-45");
     } else {
-      thumb.classList.remove("ring-2", "ring-obsidian", "opacity-100");
-      thumb.classList.add("opacity-50");
+      thumb.classList.remove("border-obsidian", "opacity-100");
+      thumb.classList.add("border-transparent", "opacity-45");
     }
   });
 }
@@ -452,7 +452,7 @@ function addToCartDetailed(productId) {
   }
 
   saveCart();
-  showToast(`Added ${currentQty} Ã— ${product.name} (${selectedMetal}) to your bag`);
+  showToast(`Added ${product.name} (${selectedMetal}) to your bag`);
 
   if (btn) {
     btn.innerHTML = `
@@ -544,195 +544,136 @@ function renderProduct(product) {
   if (!root) return;
 
   root.innerHTML = `
-    <div class="page-enter max-w-7xl mx-auto">
+    <div class="page-enter max-w-6xl mx-auto">
 
-      <!-- Breadcrumbs and Back Navigation -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-12">
-        <nav class="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-obsidian/45">
-          <a href="index.html" class="hover:text-obsidian transition-colors">Maison</a>
-          <span class="opacity-30">/</span>
-          <a href="collection.html?category=${product.category}" class="hover:text-obsidian transition-colors">${category ? category.label : "Collection"}</a>
-          <span class="opacity-30">/</span>
-          <span class="text-obsidian/80 font-medium truncate max-w-[140px] sm:max-w-none">${product.name}</span>
-        </nav>
+      <!-- Minimal Breadcrumb -->
+      <nav class="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-obsidian/45 mb-8 sm:mb-12">
+        <a href="collection.html?category=${product.category}" class="hover:text-obsidian transition-colors">${category ? category.label : "Collection"}</a>
+        <span class="opacity-35">/</span>
+        <span class="text-obsidian">${product.name}</span>
+      </nav>
 
-        <a href="collection.html?category=${product.category}" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-obsidian/50 hover:text-obsidian transition-colors">
-          <svg class="h-3 w-3 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-          <span>Back to ${category ? category.label : "Collection"}</span>
-        </a>
-      </div>
+      <!-- Clean Two-Column Showcase (Tiffany & Cartier Inspired) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-start">
 
-      <!-- Main Showcase Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-start">
+        <!-- LEFT COLUMN: Pure, Uncluttered Gallery -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
 
-        <!-- LEFT COLUMN: Image Presentation & Gallery (7 cols) -->
-        <div class="lg:col-span-7 flex flex-col gap-3 sm:gap-4">
-          
-          <!-- Main Hero Image Frame (Borderless, pure white matching image backgrounds and homepage) -->
-          <div class="gallery-main-frame relative w-full aspect-square overflow-hidden bg-white flex items-center justify-center group rounded-2xl">
-            <img 
-              id="gallery-main-img" 
-              src="${initialImage}" 
-              alt="${product.name}" 
-              class="gallery-main-img h-full w-full object-contain p-2 sm:p-6 transition-all duration-700 ease-out select-none"
+          <!-- Main Product Image -->
+          <div class="gallery-main-frame relative w-full aspect-square overflow-hidden ${product.id === 'b1' ? 'bg-transparent' : 'bg-white'} flex items-center justify-center">
+            <img
+              id="gallery-main-img"
+              src="${initialImage}"
+              alt="${product.name}"
+              class="gallery-main-img h-full w-full object-contain p-4 sm:p-10 transition-all duration-700 ease-out select-none${product.id === 'b1' ? ' mix-blend-multiply' : ''}"
             />
-            
-            <!-- Quiet Luxury Badge Pill -->
-            <div class="absolute top-3.5 sm:top-5 left-3.5 sm:left-5 pointer-events-none">
-              <span class="glass-soft squircle-sm px-3 py-1 sm:px-3.5 sm:py-1.5 text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-obsidian/75 font-mono">
-                ${extra.badge || "Handcrafted Luxury"}
-              </span>
-            </div>
-
-            <!-- Subtle zoom prompt on hover -->
-            <div class="absolute bottom-3.5 sm:bottom-5 right-3.5 sm:right-5 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:block">
-              <span class="glass-soft squircle-sm px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-obsidian/60">
-                Hover to magnify
-              </span>
-            </div>
           </div>
 
-          <!-- Thumbnails Row (Seamless white, subtle border) -->
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-            <!-- Studio Full -->
-            <button 
-              type="button" 
-              onclick="switchGalleryImage(0)" 
-              class="thumb-item squircle-sm overflow-hidden bg-white border border-obsidian/10 aspect-square p-1 ring-2 ring-obsidian opacity-100 transition-all cursor-pointer shadow-sm"
+          <!-- Minimal Thumbnail Strip (Bottom Hairline Active Indicator) -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 max-w-md mx-auto w-full">
+            <button
+              type="button"
+              onclick="switchGalleryImage(0)"
+              class="thumb-item overflow-hidden bg-transparent aspect-square p-1 border-b border-obsidian opacity-100 transition-all cursor-pointer"
               title="Studio View"
             >
-              <img id="thumb-img-0" src="${initialImage}" alt="Studio View" class="h-full w-full object-contain rounded-lg sm:rounded-xl" />
+              <img id="thumb-img-0" src="${initialImage}" alt="Studio View" class="h-full w-full object-contain${product.id === 'b1' ? ' mix-blend-multiply' : ''}" />
             </button>
 
-            <!-- Macro Facet Angle -->
-            <button 
-              type="button" 
-              onclick="switchGalleryImage(1)" 
-              class="thumb-item squircle-sm overflow-hidden bg-white border border-obsidian/10 aspect-square p-1 opacity-50 hover:opacity-100 transition-all cursor-pointer shadow-sm"
-              title="Macro Zoom"
+            <button
+              type="button"
+              onclick="switchGalleryImage(1)"
+              class="thumb-item overflow-hidden bg-transparent aspect-square p-1 border-b border-transparent opacity-45 hover:opacity-100 transition-all cursor-pointer"
+              title="Detail View"
             >
-              <div class="h-full w-full overflow-hidden rounded-lg sm:rounded-xl">
-                <img id="thumb-img-1" src="${initialImage}" alt="Macro Detail" class="h-full w-full object-contain scale-150 origin-center" />
+              <div class="h-full w-full overflow-hidden">
+                <img id="thumb-img-1" src="${initialImage}" alt="Detail View" class="h-full w-full object-contain scale-150 origin-center${product.id === 'b1' ? ' mix-blend-multiply' : ''}" />
               </div>
             </button>
 
-            <!-- Lifestyle / Proportion View -->
-            <button 
-              type="button" 
-              onclick="switchGalleryImage(2, '${modelImage}')" 
-              class="thumb-item squircle-sm overflow-hidden bg-white border border-obsidian/10 aspect-square p-1 opacity-50 hover:opacity-100 transition-all cursor-pointer shadow-sm"
-              title="Editorial Proportion"
+            <button
+              type="button"
+              onclick="switchGalleryImage(2, '${modelImage}')"
+              class="thumb-item overflow-hidden bg-transparent aspect-square p-1 border-b border-transparent opacity-45 hover:opacity-100 transition-all cursor-pointer"
+              title="Model View"
             >
-              <div class="h-full w-full overflow-hidden rounded-lg sm:rounded-xl">
-                <img src="${modelImage}" alt="Model View" class="h-full w-full object-cover rounded-lg sm:rounded-xl" />
-              </div>
+              <img src="${modelImage}" alt="Model View" class="h-full w-full object-cover" />
             </button>
-          </div>
-
-          <!-- Hallmark & Craftsmanship Micro-Strip -->
-          <div class="glass squircle-sm p-3 sm:p-4 mt-1 sm:mt-2 flex flex-col sm:flex-row gap-1.5 sm:gap-0 sm:items-center sm:justify-between text-[10px] sm:text-[11px] text-obsidian/65 tracking-wider">
-            <span class="flex items-center gap-2">
-              <svg class="w-3.5 h-3.5 text-obsidian/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>${extra.hallmark || "Au750 Hallmarked"}</span>
-            </span>
-            <span class="flex items-center gap-2">
-              <svg class="w-3.5 h-3.5 text-obsidian/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span>Complimentary Insured Courier</span>
-            </span>
           </div>
 
         </div>
 
-        <!-- RIGHT COLUMN: Details & Purchase Controls (5 cols) -->
-        <div class="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28 mt-2 lg:mt-0">
+        <!-- RIGHT COLUMN: Calm, Minimal Product Details -->
+        <div class="lg:col-span-5 flex flex-col lg:sticky lg:top-28 lg:pt-4">
 
-          <!-- Collection Tag -->
-          <div class="flex items-center gap-2.5 mb-2.5 sm:mb-3">
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-obsidian/50 font-mono">
-              ${category ? category.label : "High Jewellery"} — Collection
-            </span>
-            <span class="h-px w-5 bg-obsidian/20"></span>
-          </div>
-
-          <!-- Product Title -->
-          <h1 class="font-heading font-light text-[2.1rem] sm:text-4xl lg:text-[3.25rem] leading-[1.1] text-obsidian mb-1.5 sm:mb-2">
+          <!-- Title & Material -->
+          <h1 class="font-heading font-light text-4xl sm:text-5xl leading-[1.08] tracking-wide text-obsidian mb-2">
             ${product.name}
           </h1>
-
-          <!-- Material & Diamond Breakdown -->
-          <p class="text-[11px] sm:text-[12px] uppercase tracking-[0.14em] text-obsidian/50 mb-4 sm:mb-5">
+          <p class="text-[13px] text-obsidian/55 font-light tracking-wide mb-5">
             ${product.material}
           </p>
 
-          <!-- Price & Fulfillment -->
-          <div class="pb-4 sm:pb-6 mb-5 sm:mb-7 border-b border-obsidian/10 flex items-baseline justify-between">
-            <div>
-              <span class="font-heading font-normal text-3xl sm:text-4xl text-obsidian">${product.price}</span>
-              <span class="block text-[10px] sm:text-[11px] text-obsidian/45 tracking-wide mt-1">Includes luxury coffer, certificate & courier</span>
-            </div>
-            <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-              In Stock
-            </span>
+          <!-- Price -->
+          <div class="text-[20px] sm:text-[22px] font-body font-normal text-obsidian pb-6 mb-6 border-b border-obsidian/10">
+            ${product.price}
           </div>
 
-          <!-- Editorial Description -->
-          <p class="text-[14px] sm:text-[15px] leading-[1.75] text-obsidian/70 font-light mb-6 sm:mb-8">
+          <!-- Short Description -->
+          <p class="text-[14px] leading-[1.75] text-obsidian/70 font-light mb-8">
             ${story}
           </p>
 
-          <!-- Metal Color Selector -->
-          <div class="mb-6 sm:mb-7">
-            <div class="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.18em] mb-2.5">
-              <span class="text-obsidian/50">Alloy Selection:</span>
-              <span id="selected-metal-label" class="font-medium text-obsidian">${selectedMetal}</span>
+          <!-- Metal Selector -->
+          <div class="mb-7">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] mb-3">
+              <span class="text-obsidian/45">Metal</span>
+              <span id="selected-metal-label" class="text-obsidian">${selectedMetal}</span>
             </div>
             <div class="flex items-center gap-3">
-              <!-- Yellow Gold -->
-              <button 
-                type="button" 
-                onclick="selectMetal('18k Yellow Gold')" 
-                data-metal="18k Yellow Gold" 
-                title="18k Yellow Gold" 
-                class="metal-swatch-btn h-9 w-9 sm:h-8 sm:w-8 rounded-full bg-[#f3e5ab] border border-obsidian/20 shadow-sm ${selectedMetal === '18k Yellow Gold' ? 'ring-2 ring-obsidian scale-110' : ''} transition-all cursor-pointer"
+              <button
+                type="button"
+                onclick="selectMetal('18k Yellow Gold')"
+                data-metal="18k Yellow Gold"
+                title="18k Yellow Gold"
+                class="metal-swatch-btn h-7 w-7 rounded-full bg-[#e8d59b] border border-obsidian/15 ${selectedMetal === '18k Yellow Gold' ? 'ring-1 ring-obsidian ring-offset-2' : ''} transition-all cursor-pointer"
               ></button>
-              <!-- White Gold -->
-              <button 
-                type="button" 
-                onclick="selectMetal('18k White Gold')" 
-                data-metal="18k White Gold" 
-                title="18k White Gold" 
-                class="metal-swatch-btn h-9 w-9 sm:h-8 sm:w-8 rounded-full bg-[#e8e8e8] border border-obsidian/20 shadow-sm ${selectedMetal === '18k White Gold' ? 'ring-2 ring-obsidian scale-110' : ''} transition-all cursor-pointer"
+              <button
+                type="button"
+                onclick="selectMetal('18k White Gold')"
+                data-metal="18k White Gold"
+                title="18k White Gold"
+                class="metal-swatch-btn h-7 w-7 rounded-full bg-[#e4e4e4] border border-obsidian/15 ${selectedMetal === '18k White Gold' ? 'ring-1 ring-obsidian ring-offset-2' : ''} transition-all cursor-pointer"
               ></button>
-              <!-- Rose Gold -->
-              <button 
-                type="button" 
-                onclick="selectMetal('18k Rose Gold')" 
-                data-metal="18k Rose Gold" 
-                title="18k Rose Gold" 
-                class="metal-swatch-btn h-9 w-9 sm:h-8 sm:w-8 rounded-full bg-[#f5d0c5] border border-obsidian/20 shadow-sm ${selectedMetal === '18k Rose Gold' ? 'ring-2 ring-obsidian scale-110' : ''} transition-all cursor-pointer"
+              <button
+                type="button"
+                onclick="selectMetal('18k Rose Gold')"
+                data-metal="18k Rose Gold"
+                title="18k Rose Gold"
+                class="metal-swatch-btn h-7 w-7 rounded-full bg-[#e7bfb2] border border-obsidian/15 ${selectedMetal === '18k Rose Gold' ? 'ring-1 ring-obsidian ring-offset-2' : ''} transition-all cursor-pointer"
               ></button>
             </div>
           </div>
 
-          <!-- Tailored Category Options Selector -->
+          <!-- Size Selector -->
           ${sizes.length > 0 ? `
-          <div class="mb-6 sm:mb-8">
-            <div class="flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.18em] mb-2.5">
-              <span class="text-obsidian/50">${extra.optionType || "Select Option"}:</span>
+          <div class="mb-9">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] mb-3">
+              <span class="text-obsidian/45">${extra.optionType || "Size"}</span>
               ${extra.hasSizeGuide ? `
-              <button onclick="toggleSizeGuide(true)" class="text-obsidian/60 hover:text-obsidian underline underline-offset-4 cursor-pointer">
-                Ring Size Guide
+              <button onclick="toggleSizeGuide(true)" class="text-obsidian/55 hover:text-obsidian underline underline-offset-4 cursor-pointer">
+                Size Guide
               </button>` : `
-              <span id="selected-size-label" class="font-mono text-[11px] text-obsidian font-medium">${selectedSize}</span>
+              <span id="selected-size-label" class="text-[11px] text-obsidian">${selectedSize}</span>
               `}
             </div>
             <div class="flex flex-wrap gap-2">
               ${sizes.map((s) => `
-                <button 
-                  type="button" 
-                  onclick="selectSize('${s}')" 
-                  data-size="${s}" 
-                  class="size-pill-btn px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-[12px] border ${s === selectedSize ? 'bg-obsidian text-alabaster border-obsidian' : 'text-obsidian/70 border-obsidian/15 hover:border-obsidian/40'} transition-all cursor-pointer"
+                <button
+                  type="button"
+                  onclick="selectSize('${s}')"
+                  data-size="${s}"
+                  class="size-pill-btn px-4 py-2 text-[11px] tracking-[0.12em] uppercase border ${s === selectedSize ? 'bg-obsidian text-alabaster border-obsidian' : 'text-obsidian/70 border-obsidian/15 hover:border-obsidian/45'} transition-all cursor-pointer"
                 >
                   ${s}
                 </button>
@@ -740,114 +681,63 @@ function renderProduct(product) {
             </div>
           </div>` : ""}
 
-          <!-- Quantity Stepper & Add to Bag CTA -->
-          <div class="flex items-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-4">
-            <!-- Stepper -->
-            <div class="flex items-center gap-1 border border-obsidian/20 rounded-full px-2 sm:px-3 py-1.5 sm:py-2 bg-alabaster">
-              <button 
-                type="button" 
-                onclick="setQty(-1)" 
-                class="w-8 h-8 sm:w-7 sm:h-7 grid place-items-center rounded-full hover:bg-obsidian/10 text-obsidian/70 text-base transition-colors"
-                aria-label="Decrease quantity"
-              >
-                &minus;
-              </button>
-              <span id="qty-display" class="w-7 sm:w-8 text-center font-mono text-[13px] text-obsidian font-medium">1</span>
-              <button 
-                type="button" 
-                onclick="setQty(1)" 
-                class="w-8 h-8 sm:w-7 sm:h-7 grid place-items-center rounded-full hover:bg-obsidian/10 text-obsidian/70 text-base transition-colors"
-                aria-label="Increase quantity"
-              >
-                &#43;
-              </button>
-            </div>
-
-            <!-- Primary Add to Bag Button -->
-            <button 
-              id="add-to-bag-btn" 
-              onclick="addToCartDetailed('${product.id}')" 
-              class="flex-1 bg-obsidian text-alabaster squircle py-3.5 sm:py-4 px-4 sm:px-6 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] hover:bg-obsidian/90 active:scale-[0.98] transition-all cursor-pointer shadow-sm text-center"
+          <!-- Primary CTA + Subtle Wishlist Heart -->
+          <div class="flex items-stretch gap-3 mb-10">
+            <button
+              id="add-to-bag-btn"
+              onclick="addToCartDetailed('${product.id}')"
+              class="flex-1 bg-obsidian text-alabaster py-4 px-6 text-[11px] uppercase tracking-[0.24em] hover:bg-obsidian/90 transition-colors cursor-pointer"
             >
               Add to Bag
             </button>
-          </div>
-
-          <!-- Wishlist & Share Secondary Actions -->
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-8 sm:mb-10">
-            <button 
-              type="button" 
-              onclick="toggleWishlist(this)" 
-              data-saved="false" 
-              class="glass squircle-sm py-2.5 sm:py-3 px-3 sm:px-4 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-obsidian/75 hover:text-obsidian hover:bg-white transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer"
+            <button
+              type="button"
+              onclick="toggleWishlist(this)"
+              data-saved="false"
+              aria-label="Save piece"
+              title="Save piece"
+              class="w-[52px] border border-obsidian/20 text-obsidian hover:border-obsidian transition-colors grid place-items-center cursor-pointer"
             >
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              <span>Save Piece</span>
-            </button>
-
-            <button 
-              type="button" 
-              onclick="shareProduct()" 
-              class="glass squircle-sm py-2.5 sm:py-3 px-3 sm:px-4 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-obsidian/75 hover:text-obsidian hover:bg-white transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer"
-            >
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-              <span>Share Creation</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
           </div>
 
-          <!-- Luxury Expandable Accordions -->
-          <div class="space-y-0 border-t border-obsidian/10">
-
-            <!-- 1. Specifications -->
-            <details class="group border-b border-obsidian/10 py-4.5" open>
-              <summary class="flex items-center justify-between cursor-pointer list-none text-[12px] uppercase tracking-[0.2em] text-obsidian font-medium select-none">
-                <span>Craftsmanship &amp; Hallmarks</span>
-                <svg class="accordion-chevron h-4 w-4 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <!-- Minimal Closed-by-Default Accordions -->
+          <div class="border-t border-obsidian/10">
+            <details class="group border-b border-obsidian/10 py-4">
+              <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] uppercase tracking-[0.2em] text-obsidian select-none">
+                <span>Details</span>
+                <svg class="accordion-chevron h-3.5 w-3.5 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <div class="pt-4 pb-2 space-y-2.5 text-[13px]">
+              <div class="pt-4 pb-1 space-y-2 text-[13px]">
                 ${specs.map(item => `
-                  <div class="flex items-baseline justify-between border-b border-obsidian/5 pb-2">
-                    <span class="text-obsidian/45 text-[11px] uppercase tracking-wider font-mono">${item.label}</span>
-                    <span class="text-obsidian/80 font-medium">${item.value}</span>
+                  <div class="flex items-baseline justify-between gap-4 py-1">
+                    <span class="text-obsidian/45 font-light">${item.label}</span>
+                    <span class="text-obsidian/80 text-right">${item.value}</span>
                   </div>
                 `).join("")}
               </div>
             </details>
 
-            <!-- 2. Complimentary Delivery & Returns -->
-            <details class="group border-b border-obsidian/10 py-4.5">
-              <summary class="flex items-center justify-between cursor-pointer list-none text-[12px] uppercase tracking-[0.2em] text-obsidian font-medium select-none">
-                <span>Complimentary Delivery &amp; Returns</span>
-                <svg class="accordion-chevron h-4 w-4 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <details class="group border-b border-obsidian/10 py-4">
+              <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] uppercase tracking-[0.2em] text-obsidian select-none">
+                <span>Shipping &amp; Returns</span>
+                <svg class="accordion-chevron h-3.5 w-3.5 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <div class="pt-4 pb-2 text-[14px] leading-relaxed text-obsidian/65 font-light space-y-2">
-                <p>Every Almaazi creation is dispatched via armored, fully insured courier with signature verification upon delivery. Delivery takes 3–5 business days.</p>
-                <p>Should your piece not suit you completely, we provide 14-day complimentary exchanges and returns in original, unworn condition with intact security seal.</p>
-              </div>
+              <p class="pt-4 pb-1 text-[13px] leading-relaxed text-obsidian/65 font-light">
+                Complimentary insured courier delivery within 3–5 business days. Returns and exchanges are accepted within 14 days in unworn condition.
+              </p>
             </details>
 
-            <!-- 3. Care & Maintenance -->
-            <details class="group border-b border-obsidian/10 py-4.5">
-              <summary class="flex items-center justify-between cursor-pointer list-none text-[12px] uppercase tracking-[0.2em] text-obsidian font-medium select-none">
-                <span>Care &amp; Longevity</span>
-                <svg class="accordion-chevron h-4 w-4 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+            <details class="group border-b border-obsidian/10 py-4">
+              <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] uppercase tracking-[0.2em] text-obsidian select-none">
+                <span>Care</span>
+                <svg class="accordion-chevron h-3.5 w-3.5 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
               </summary>
-              <div class="pt-4 pb-2 text-[14px] leading-relaxed text-obsidian/65 font-light">
-                <p>${care || "Clean gently using lukewarm water and our complimentary microfiber cloth. Store individually to prevent contact scratches."}</p>
-              </div>
+              <p class="pt-4 pb-1 text-[13px] leading-relaxed text-obsidian/65 font-light">
+                ${care || "Clean gently with lukewarm water and a soft microfiber cloth. Store individually in your Almaazi pouch."}
+              </p>
             </details>
-
-            <!-- 4. Bespoke Inquiries -->
-            <details class="group border-b border-obsidian/10 py-4.5">
-              <summary class="flex items-center justify-between cursor-pointer list-none text-[12px] uppercase tracking-[0.2em] text-obsidian font-medium select-none">
-                <span>Bespoke &amp; Engraving</span>
-                <svg class="accordion-chevron h-4 w-4 text-obsidian/50 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
-              </summary>
-              <div class="pt-4 pb-2 text-[14px] leading-relaxed text-obsidian/65 font-light">
-                <p>Looking for a distinct diamond carat weight, platinum setting, or personalized inner inscription? Contact our private concierge at <a href="mailto:concierge@almaazi.com" class="underline underline-offset-4 text-obsidian">concierge@almaazi.com</a>.</p>
-              </div>
-            </details>
-
           </div>
 
         </div>
@@ -858,61 +748,32 @@ function renderProduct(product) {
   `;
 }
 
-// Render "You May Also Like" from the same collection
+// Render "You May Also Like" — Clean Borderless 3-Column Grid Matching Index
 function renderRelated(product) {
-  const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id);
+  const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
   const root = document.getElementById("related-root");
   if (!root || related.length === 0) return;
 
-  const category = CATEGORIES.find(c => c.id === product.category);
-
   root.innerHTML = `
-    <div class="max-w-7xl mx-auto">
-      <div class="pt-12 sm:pt-16 pb-6 sm:pb-10 border-t border-obsidian/10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
-        <div>
-          <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-obsidian/45 mb-1.5 sm:mb-2 font-mono">
-            Harmonious Pairings
-          </span>
-          <h2 class="font-heading text-2xl sm:text-4xl text-obsidian">
-            More from the ${category ? category.label : "Maison"} Collection
-          </h2>
-        </div>
+    <div class="max-w-6xl mx-auto pt-14 sm:pt-20 border-t border-obsidian/10">
+      <h2 class="font-heading text-2xl sm:text-3xl font-light tracking-wide text-obsidian text-center mb-10 sm:mb-14">
+        You May Also Like
+      </h2>
 
-        <a href="index.html#${product.category}" class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-obsidian/60 hover:text-obsidian flex items-center gap-1.5 self-start sm:self-auto">
-          <span>View All ${category ? category.label : "Pieces"}</span>
-          <span>&rarr;</span>
-        </a>
-      </div>
-
-      <!-- 3 Matching Product Cards Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12">
         ${related.map(p => `
-          <a href="product.html?id=${p.id}" class="group squircle bg-white border border-obsidian/10 overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:shadow-lg active:scale-[0.99]">
-            
-            <div class="relative aspect-square overflow-hidden bg-white flex items-center justify-center p-3">
-              <img 
-                src="${p.image}" 
-                alt="${p.name}" 
-                class="h-full w-full object-contain transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+          <a href="product.html?id=${p.id}" class="group flex flex-col text-center cursor-pointer">
+            <div class="relative aspect-square overflow-hidden ${p.id === 'b1' ? 'bg-transparent' : 'bg-white'} mb-5">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                class="h-full w-full object-contain p-3 transition-transform duration-700 ease-out group-hover:scale-105${p.id === 'b1' ? ' mix-blend-multiply' : ''}"
+                draggable="false"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
             </div>
-
-            <div class="p-4 sm:p-6 flex flex-col gap-1">
-              <h3 class="font-heading text-lg sm:text-[1.35rem] leading-tight text-obsidian">
-                ${p.name}
-              </h3>
-              <p class="text-[11px] sm:text-[12px] uppercase tracking-[0.12em] text-obsidian/45">
-                ${p.material}
-              </p>
-              <div class="mt-2.5 sm:mt-3 flex items-center justify-between">
-                <span class="font-body text-[14px] sm:text-[15px] text-obsidian/85 font-medium">${p.price}</span>
-                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-obsidian/60 group-hover:text-obsidian transition-colors">
-                  Explore Creation &rarr;
-                </span>
-              </div>
-            </div>
-
+            <h3 class="font-heading text-xl sm:text-2xl text-obsidian font-normal tracking-wide">${p.name}</h3>
+            <p class="text-[12px] text-obsidian/55 font-light mt-1">${p.material}</p>
+            <div class="mt-1.5 text-[14px] text-obsidian font-body font-medium">${p.price}</div>
           </a>
         `).join("")}
       </div>

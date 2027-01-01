@@ -43,44 +43,29 @@ function renderCategoryPage(catId) {
   if (!root) return;
 
   root.innerHTML = `
-    <!-- Breadcrumb & Collection Switcher Tabs -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+    <!-- Breadcrumb -->
+    <div class="flex items-center mb-6 sm:mb-8">
       <nav class="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-obsidian/45">
         <a href="index.html" class="hover:text-obsidian transition-colors">Maison</a>
         <span class="opacity-30">/</span>
         <span class="text-obsidian font-medium">${category.label}</span>
       </nav>
-
-      <!-- Category Switcher Pills -->
-      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-        ${CATEGORIES.map(c => `
-          <a 
-            href="collection.html?category=${c.id}" 
-            class="px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.16em] transition-all whitespace-nowrap ${c.id === category.id ? 'bg-obsidian text-alabaster shadow-sm' : 'glass text-obsidian/70 hover:text-obsidian hover:bg-white'}"
-          >
-            ${c.label}
-          </a>
-        `).join("")}
-      </div>
     </div>
 
-    <!-- Category Hero Banner -->
-    <div class="relative squircle overflow-hidden mb-12 sm:mb-16 shadow-sm">
-      <div class="min-h-[220px] sm:min-h-0 aspect-[4/3] sm:aspect-[16/6] w-full">
-        <img src="${category.banner}" alt="${category.label}" class="h-full w-full object-cover" />
-      </div>
-      <div class="absolute inset-0 bg-gradient-to-r from-alabaster/90 via-alabaster/40 to-transparent sm:from-alabaster/70 sm:via-alabaster/10"></div>
-      <div class="absolute inset-0 flex items-center">
-        <div class="px-5 py-6 sm:px-12 lg:px-16 max-w-xl">
-          <span class="block text-[10px] sm:text-[12px] uppercase tracking-[0.25em] text-obsidian/50 mb-1.5 sm:mb-3 font-mono">
-            Dedicated Collection
-          </span>
-          <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl leading-[1.05] text-obsidian">
-            ${category.label}
-          </h1>
-          <p class="mt-2.5 sm:mt-4 max-w-xs sm:max-w-sm text-[13px] sm:text-[15px] text-obsidian/70 leading-relaxed font-light">
-            ${category.blurb}
-          </p>
+    <!-- Category Hero Banner — Minimal Full-Bleed -->
+    <div class="relative overflow-hidden -mx-3 sm:-mx-6 lg:-mx-10 mb-12 sm:mb-16">
+      <div class="relative w-full" style="height:clamp(280px,36vw,460px);">
+        <img src="${encodeURI(category.banner)}" alt="${category.label}" class="absolute inset-0 h-full w-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-obsidian/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-end">
+          <div class="px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12">
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl text-alabaster leading-[1.05] tracking-wide mb-2">
+              ${category.label}
+            </h1>
+            <p class="text-[13px] sm:text-[14px] text-alabaster/70 font-light tracking-wide max-w-sm">
+              ${category.blurb}
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -119,7 +104,7 @@ function renderCategoryPage(catId) {
               <img 
                 src="${primaryImg}" 
                 alt="${p.name}" 
-                class="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out group-hover:opacity-0"
+                class="absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out group-hover:opacity-0${p.id === 'b1' ? ' mix-blend-multiply' : ''}"
                 draggable="false"
               />
               <!-- Secondary Image: Model wearing the piece (Fades in on hover) -->

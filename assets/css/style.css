@@ -283,4 +283,36 @@ body {
 .floating-diamond {
   will-change: transform, opacity;
   pointer-events: none;
+  animation-name: diamondSnow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes diamondSnow {
+  0% {
+    transform: translate3d(0, -18vh, 0) rotate(var(--snow-rot-start, 0deg));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.5);
+  }
+  30% {
+    transform: translate3d(var(--snow-sway, 18px), 20vh, 0) rotate(calc(var(--snow-rot-start, 0deg) + 25deg));
+  }
+  60% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * -1), 62vh, 0) rotate(calc(var(--snow-rot-start, 0deg) + 55deg));
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.5);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 18px) * 0.4), 108vh, 0) rotate(calc(var(--snow-rot-start, 0deg) + 90deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-diamond {
+    animation: none;
+  }
 }

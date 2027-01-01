@@ -1,10 +1,10 @@
 ﻿const MEDIA_BASE = "https://media.base44.com/images/public/6ac65dc15369b691db036cd0";
 
 const CATEGORIES = [
-  { id: "rings", label: "Rings", blurb: "Solitaires, bands & halos — cut to catch the light.", banner: `${MEDIA_BASE}/1b3a31134_generated_71a9bc8c.png` },
-  { id: "bracelets", label: "Bracelets", blurb: "Tennis, chain & filigree — gold that moves with you.", banner: `${MEDIA_BASE}/100c79495_generated_a3afb88c.png` },
-  { id: "earrings", label: "Earrings", blurb: "Drops, studs & hoops — quiet brilliance, every day.", banner: `${MEDIA_BASE}/865a3db2d_generated_3bd3915e.png` },
-  { id: "necklaces", label: "Necklaces", blurb: "Pendants & layers — the finishing touch.", banner: `${MEDIA_BASE}/17d7e788b_generated_528d380f.png` }
+  { id: "rings",     label: "Rings",     blurb: "Solitaires, bands & halos — cut to catch the light.", banner: "assets/images/Delicate Diamond Ring Beauty Portrait.png" },
+  { id: "bracelets", label: "Bracelets", blurb: "Tennis, chain & filigree — gold that moves with you.",  banner: "assets/images/nijmamodel.jpg" },
+  { id: "earrings",  label: "Earrings",  blurb: "Drops, studs & hoops — quiet brilliance, every day.",  banner: "assets/images/earrings-sapphire.jpg" },
+  { id: "necklaces", label: "Necklaces", blurb: "Pendants & layers — the finishing touch.",              banner: "assets/images/necklace-royal.jpg" }
 ];
 
 const PRODUCTS = [
@@ -15,7 +15,7 @@ const PRODUCTS = [
     name: "Thuraya",
     material: "18k Gold/ 925 silver • 0.8ct VVS1 Moissanite",
     price: "£65",
-    numericPrice: 650,
+    numericPrice: 65,
     image: "assets/images/thurayagold.jpg",
     images: [
       "assets/images/thurayagold.jpg", // Index 0: Actual ring (Shown by default)
@@ -29,7 +29,7 @@ const PRODUCTS = [
     name: "Zumurrud",
     material: "18k Gold/ 925 silver • 2ct VVS1 Moissanite",
     price: "£150",
-    numericPrice: 1500,
+    numericPrice: 150,
     image: "assets/images/zumurudring.jpg",
     images: [
       "assets/images/zumurudring.jpg", // Index 0: Actual ring (Shown by default)
@@ -43,7 +43,7 @@ const PRODUCTS = [
     name: "Toi-Et-Moi",
     material: "18k Gold/ 925 silver • 1.5ctw VVS1 Moissanite",
     price: "£120",
-    numericPrice: 1200,
+    numericPrice: 120,
     image: "assets/images/toietmoigold.jpg",
     images: [
       "assets/images/toietmoigold.jpg", // Index 0: Actual ring (Shown by default)
@@ -57,11 +57,11 @@ const PRODUCTS = [
     name: "Sanaa",
     material: "18k Gold/ 925 silver • 3x5mm VVS1 Moissanites",
     price: "£135",
-    numericPrice: 1350,
+    numericPrice: 135,
     image: "assets/images/sanaa.jpg",
     images: [
       "assets/images/sanaa.jpg", // Index 0: Actual ring (Shown by default)
-      "assets/images/sanaa.jpg" // Index 1: Alternate view or model shot when available
+      "assets/images/sanaamodel.jpg" // Index 1: Model wearing it (Shown on hover)
     ],
     description: "Sleek, modern, and brilliantly bold. This full eternity band features 3x5mm emerald-cut moissanite gems set horizontally in a smooth, protective 18k gold-plated frame. Its clean geometric lines deliver continuous sparkle with a comfortable, snag-free fit—perfect as a standalone statement or stacked."
   },
@@ -71,7 +71,7 @@ const PRODUCTS = [
     name: "ayn",
     material: "18k Gold/ 925 silver • 1ct VVS1 Moissanites",
     price: "£85",
-    numericPrice: 850,
+    numericPrice: 85,
     image: "assets/images/aynring.jpg",
     images: [
       "assets/images/aynring.jpg", // Index 0: Actual ring (Shown by default)
@@ -85,7 +85,7 @@ const PRODUCTS = [
     name: "noor",
     material: "925 silver • 1ct VVS1 Moissanite",
     price: "£90",
-    numericPrice: 900,
+    numericPrice: 90,
     image: "assets/images/noorsilver.jpg",
     images: [
       "assets/images/noorsilver.jpg", // Index 0: Actual ring (Shown by default)
@@ -101,7 +101,7 @@ const PRODUCTS = [
     name: "Najma",
     material: "18k Gold/ 925 silver • 3mm VVS1 Moissanites",
     price: "£245",
-    numericPrice: 2450,
+    numericPrice: 245,
     image: "assets/images/Nijma.jpg",
     images: [
       "assets/images/Nijma.jpg", // Index 0: Actual bracelet (Shown by default)
@@ -282,14 +282,16 @@ function renderCartDrawer() {
         <p class="text-xs text-obsidian/40">Explore our handcrafted creations.</p>
       </div>
     `;
-    if (subtotalEl) subtotalEl.textContent = "$0";
+    if (subtotalEl) subtotalEl.textContent = "£0";
     if (checkoutBtn) checkoutBtn.disabled = true;
     return;
   }
 
   let total = 0;
   list.innerHTML = cart.map(item => {
-    const itemTotal = item.numericPrice * item.qty;
+    const canonical = PRODUCTS.find(p => p.id === item.id);
+    const unitPrice = canonical ? canonical.numericPrice : item.numericPrice;
+    const itemTotal = unitPrice * item.qty;
     total += itemTotal;
     return `
       <div class="glass squircle-sm p-4 flex gap-4 items-center">
@@ -300,7 +302,7 @@ function renderCartDrawer() {
           <h4 class="font-heading text-base text-obsidian truncate">${item.name}</h4>
           <p class="text-[11px] uppercase tracking-[0.12em] text-obsidian/45">${item.material || ""}</p>
           <div class="flex items-center justify-between mt-2">
-            <span class="font-body text-xs text-obsidian/80">$${itemTotal.toLocaleString()}</span>
+            <span class="font-body text-xs text-obsidian/80">£${itemTotal.toLocaleString()}</span>
             <div class="flex items-center gap-2 border border-obsidian/10 rounded-full px-2 py-0.5">
               <button onclick="updateCartQty('${item.id}', -1)" class="text-xs text-obsidian/60 hover:text-obsidian px-1">-</button>
               <span class="text-xs font-mono text-obsidian">${item.qty}</span>
@@ -315,7 +317,7 @@ function renderCartDrawer() {
     `;
   }).join("");
 
-  if (subtotalEl) subtotalEl.textContent = `$${total.toLocaleString()}`;
+  if (subtotalEl) subtotalEl.textContent = `£${total.toLocaleString()}`;
   if (checkoutBtn) checkoutBtn.disabled = false;
 }
 
@@ -328,77 +330,17 @@ function closeProductDetail() {
   // no-op (kept for compatibility; modal no longer used)
 }
 
-// Scatter layout: positions, sizes, rotations for up to 6 pieces per category banner.
-// Pieces are placed in the right half of the banner over a pure white canvas.
-const BANNER_SCATTER_LAYOUTS = [[
-  { top: "8%",  left: "52%", size: "clamp(100px,15vw,185px)", rotate: "-7deg",  z: 5, delay: "0ms",   op: "1"    },
-  { top: "2%",  left: "69%", size: "clamp(85px,12vw,150px)",  rotate: "9deg",   z: 4, delay: "70ms",  op: "0.95" },
-  { top: "33%", left: "85%", size: "clamp(75px,11vw,135px)",  rotate: "-5deg",  z: 3, delay: "140ms", op: "0.80" },
-  { top: "57%", left: "73%", size: "clamp(90px,13vw,160px)",  rotate: "11deg",  z: 4, delay: "210ms", op: "0.90" },
-  { top: "55%", left: "52%", size: "clamp(70px,9.5vw,118px)", rotate: "-13deg", z: 3, delay: "280ms", op: "0.72" },
-  { top: "18%", left: "92%", size: "clamp(55px,8vw,95px)",    rotate: "16deg",  z: 2, delay: "350ms", op: "0.60" }
-]];
+// Tiffany & Co. Editorial Maison Banners are rendered directly in renderCollections()
 
-// Inject CSS keyframes for scatter animation (runs once on page load)
-(function injectBannerStyles() {
-  if (document.getElementById("banner-scatter-styles")) return;
-  const s = document.createElement("style");
-  s.id = "banner-scatter-styles";
-  s.textContent =
-    "@keyframes bannerPieceIn {" +
-    "  from { opacity:0; transform:translateY(16px) scale(0.88); }" +
-    "  to   { opacity:1; transform:translateY(0) scale(1); }" +
-    "}";
-  document.head.appendChild(s);
-})();
-
-// Render Collection Sections (Tiffany 3-Column Large Card Grid Layout)
+// Render Collection Sections — Minimal Edge-to-Edge Editorial Banners
 function renderCollections() {
   const container = document.getElementById("collections-container");
   if (!container) return;
 
   container.innerHTML = CATEGORIES.map(function(cat, idx) {
     const items = PRODUCTS.filter(function(p) { return p.category === cat.id; });
-    const indexNum = String(idx + 1).padStart(2, "0");
-    const layout = BANNER_SCATTER_LAYOUTS[0];
-    const count = Math.min(items.length, layout.length);
 
-    // Deterministic pseudo-shuffle per category so each banner looks different
-    const shuffled = items.slice().sort(function(a, b) {
-      return ((a.id.charCodeAt(a.id.length - 1) * 7 + idx * 13) % 5) -
-             ((b.id.charCodeAt(b.id.length - 1) * 7 + idx * 13) % 5);
-    });
-
-    // Build scattered piece HTML using string concatenation (no nested template literals)
-    let scatterHTML = "";
-    for (let i = 0; i < count; i++) {
-      const p = shuffled[i];
-      const slot = layout[i];
-      const imgSrc = p.images && p.images[0] ? p.images[0] : p.image;
-      scatterHTML +=
-        '<a href="product.html?id=' + p.id + '"' +
-        '   onclick="event.stopPropagation()"' +
-        '   title="' + p.name + '"' +
-        '   style="position:absolute;top:' + slot.top + ';left:' + slot.left + ';' +
-                  'width:' + slot.size + ';height:' + slot.size + ';' +
-                  'z-index:' + slot.z + ';opacity:0;' +
-                  'transform:rotate(' + slot.rotate + ');' +
-                  'animation:bannerPieceIn 0.6s cubic-bezier(0.22,1,0.36,1) ' + slot.delay + ' forwards;"' +
-        '>' +
-        '  <div style="width:100%;height:100%;border-radius:16px;overflow:hidden;background:#fff;' +
-                      'box-shadow:0 6px 28px rgba(0,0,0,0.13),0 1px 4px rgba(0,0,0,0.07);' +
-                      'transform:rotate(' + slot.rotate + ');' +
-                      'transition:transform 0.25s ease,box-shadow 0.25s ease;"' +
-        '       onmouseover="this.style.transform=\'rotate(0deg) scale(1.1)\';this.style.boxShadow=\'0 14px 44px rgba(0,0,0,0.2)\';"' +
-        '       onmouseout="this.style.transform=\'rotate(' + slot.rotate + ')\';this.style.boxShadow=\'0 6px 28px rgba(0,0,0,0.13)\';"' +
-        '  >' +
-        '    <img src="' + imgSrc + '" alt="' + p.name + '" ' +
-        '         style="width:100%;height:100%;object-fit:contain;padding:6px;" draggable="false"/>' +
-        '  </div>' +
-        '</a>';
-    }
-
-    // Build product grid HTML using string concatenation
+    // Build product grid
     let gridHTML = "";
     for (let j = 0; j < items.length; j++) {
       const p = items[j];
@@ -406,9 +348,9 @@ function renderCollections() {
       const secondaryImg = p.images && p.images[1] ? p.images[1] : primaryImg;
       gridHTML +=
         '<a href="product.html?id=' + p.id + '" class="group flex flex-col text-center cursor-pointer pb-8">' +
-        '  <div class="relative w-full aspect-square bg-white overflow-hidden mb-6 rounded-lg">' +
+        '  <div class="relative w-full aspect-square ' + (p.id === 'b1' ? 'bg-transparent' : 'bg-white') + ' overflow-hidden mb-6 rounded-lg">' +
         '    <img src="' + primaryImg + '" alt="' + p.name + '"' +
-        '         class="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-500 ease-out group-hover:opacity-0 p-2 sm:p-4 scale-110"' +
+        '         class="absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-500 ease-out group-hover:opacity-0 p-2 sm:p-4 scale-110' + (p.id === 'b1' ? ' mix-blend-multiply' : '') + '"' +
         '         draggable="false"/>' +
         '    <img src="' + secondaryImg + '" alt="' + p.name + ' - Model View"' +
         '         class="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"' +
@@ -423,58 +365,42 @@ function renderCollections() {
     }
 
     return (
-      '<section id="' + cat.id + '" class="scroll-mt-24 px-4 sm:px-8 lg:px-12 py-12 sm:py-20">' +
+      '<section id="' + cat.id + '" class="scroll-mt-24">' +
 
-      // --- DYNAMIC BANNER ---
-      '<div onclick="window.location.href=\'collection.html?category=' + cat.id + '\'"' +
-      '     style="position:relative;border-radius:20px;overflow:hidden;margin-bottom:3rem;cursor:pointer;user-select:none;"' +
-      '     title="View all ' + cat.label + '">' +
-
-      '  <div style="position:relative;width:100%;background:#fff;min-height:220px;aspect-ratio:16/6;overflow:hidden;">' +
-
-      // Dot-grid texture
-      '    <div style="position:absolute;inset:0;pointer-events:none;opacity:0.025;' +
-      '         background-image:radial-gradient(circle at 1px 1px,#141414 1px,transparent 0);' +
-      '         background-size:28px 28px;"></div>' +
-
-      // Left text panel
-      '    <div style="position:absolute;inset:0;display:flex;align-items:center;z-index:20;pointer-events:none;">' +
-      '      <div style="padding:clamp(16px,4vw,64px);max-width:50%;">' +
-      '        <span style="display:block;font-size:clamp(9px,1vw,12px);letter-spacing:0.25em;text-transform:uppercase;color:rgba(20,20,20,0.4);font-family:monospace;margin-bottom:10px;">' +
-                 indexNum + ' \u2014 Dedicated Collection' +
-      '        </span>' +
-      '        <h2 class="font-heading" style="font-size:clamp(2rem,6vw,5rem);line-height:1.05;color:#141414;margin:0 0 10px;">' +
+      // --- FULL-BLEED MINIMAL BANNER ---
+      '<a href="collection.html?category=' + cat.id + '"' +
+      '   class="group block relative w-full overflow-hidden cursor-pointer select-none"' +
+      '   title="' + cat.label + ' Collection">' +
+      '  <div class="relative w-full" style="height:clamp(340px,42vw,560px);">' +
+      '    <img src="' + encodeURI(cat.banner) + '" alt="' + cat.label + '"' +
+      '         class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"' +
+      '         draggable="false"/>' +
+      '    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-obsidian/10 to-transparent"></div>' +
+      '    <div class="absolute inset-0 flex items-end">' +
+      '      <div class="px-6 sm:px-10 lg:px-14 pb-8 sm:pb-12 lg:pb-14 w-full">' +
+      '        <h2 class="font-heading text-4xl sm:text-5xl lg:text-6xl text-alabaster leading-[1.05] tracking-wide mb-2">' +
                  cat.label +
       '        </h2>' +
-      '        <p style="font-size:clamp(12px,1.3vw,15px);color:rgba(20,20,20,0.6);line-height:1.65;font-weight:300;max-width:280px;margin:0 0 20px;">' +
+      '        <p class="text-[13px] sm:text-[14px] text-alabaster/70 font-light tracking-wide max-w-sm">' +
                  cat.blurb +
       '        </p>' +
-      '        <div style="display:inline-flex;align-items:center;gap:8px;font-size:clamp(10px,1vw,12px);letter-spacing:0.2em;text-transform:uppercase;font-weight:500;color:#141414;">' +
-      '          <span>View Full ' + cat.label + ' Range</span><span>&#8594;</span>' +
-      '        </div>' +
       '      </div>' +
       '    </div>' +
-
-      // Scattered pieces
-      '    <div style="position:absolute;inset:0;overflow:hidden;z-index:10;pointer-events:auto;">' +
-           scatterHTML +
-      '    </div>' +
-
-      // Left-side fade
-      '    <div style="position:absolute;inset:0;pointer-events:none;z-index:15;' +
-      '         background:linear-gradient(to right,white 24%,rgba(255,255,255,0.78) 40%,rgba(255,255,255,0.08) 58%,transparent 68%);"></div>' +
       '  </div>' +
-      '</div>' +
+      '</a>' +
 
       // --- PRODUCT GRID ---
-      '<div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 lg:gap-16">' +
-         gridHTML +
+      '<div class="px-4 sm:px-8 lg:px-12 py-12 sm:py-16">' +
+      '  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 lg:gap-16">' +
+           gridHTML +
+      '  </div>' +
       '</div>' +
 
       '</section>'
     );
   }).join("");
 }
+
 
 
 // Mobile Menu Drawer
@@ -530,43 +456,30 @@ function replayPreloader() {
   preloaderTimer = setTimeout(dismissPreloader, 3300);
 }
 
-// Hero Parallax Scroll Controller (Exact Framer Motion parity from Base44)
+// Hero Snowing Diamond Icons Controller
 function initHeroParallax() {
-  const header = document.querySelector("header");
-  if (!header) return;
-  const diamonds = header.querySelectorAll(".floating-diamond");
+  const container = document.getElementById("floating-diamonds");
+  if (!container) return;
+  const diamonds = container.querySelectorAll(".floating-diamond");
   if (!diamonds.length) return;
 
-  let ticking = false;
+  diamonds.forEach((el, idx) => {
+    const baseRotate = parseFloat(el.getAttribute("data-rotate")) || 0;
+    const baseOpacity = parseFloat(el.style.opacity) || 0.5;
+    const duration = 12 + ((idx * 3.7) % 10); // 12s–22s gentle fall
+    const delay = -((idx * 2.9) % duration);  // Pre-scattered mid-fall on load
+    const sway = (idx % 2 === 0 ? 1 : -1) * (14 + ((idx * 5) % 18));
 
-  function onScroll() {
-    const scrollY = window.scrollY || window.pageYOffset;
-    const headerTop = header.offsetTop;
-    const headerHeight = header.offsetHeight || 600;
-    
-    const progress = Math.max(0, Math.min(1, (scrollY - headerTop) / headerHeight));
-
-    diamonds.forEach(el => {
-      const drift = parseFloat(el.getAttribute("data-drift")) || 150;
-      const rotate = parseFloat(el.getAttribute("data-rotate")) || 0;
-      const y = -drift * progress;
-      const opacity = Math.max(0, 0.5 * (1 - progress / 0.75));
-      el.style.transform = `translate3d(0, ${y}px, 0) rotate(${rotate}deg)`;
-      el.style.opacity = opacity.toFixed(3);
-    });
-
-    ticking = false;
-  }
-
-  window.addEventListener("scroll", () => {
-    if (!ticking) {
-      window.requestAnimationFrame(onScroll);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  window.addEventListener("resize", onScroll, { passive: true });
-  onScroll();
+    // Anchor at top so the snow keyframes travel from above hero to below
+    el.style.top = "0%";
+    el.style.transform = "";
+    el.style.opacity = "";
+    el.style.setProperty("--snow-rot-start", `${baseRotate}deg`);
+    el.style.setProperty("--snow-opacity", baseOpacity.toFixed(2));
+    el.style.setProperty("--snow-sway", `${sway}px`);
+    el.style.animationDuration = `${duration.toFixed(1)}s`;
+    el.style.animationDelay = `${delay.toFixed(1)}s`;
+  });
 }
 
 // Initial Run
